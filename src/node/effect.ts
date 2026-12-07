@@ -1,6 +1,6 @@
 import { NodeHttpServer, NodeRuntime } from '@effect/platform-node'
 import { Layer } from 'effect'
-import { HttpRouter } from 'effect/unstable/http'
+import { HttpRouter } from 'effect/http'
 import { createServer } from 'node:http'
 import { effectRouter } from '../effect-router'
 

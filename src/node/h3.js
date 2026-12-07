@@ -5,12 +5,12 @@ const {
 	createApp,
 	createRouter,
 	eventHandler,
-	toNodeListener,
+	toNodeHandler,
 	getQuery,
 	setResponseHeader,
 	readBody,
 	sendStream
-} = require('h3')
+} = require('h3/node')
 
 const app = createApp()
 
@@ -57,4 +57,4 @@ router.post(
 
 app.use(router)
 
-createServer(toNodeListener(app)).listen(3000)
+createServer(toNodeHandler(app)).listen(3000)

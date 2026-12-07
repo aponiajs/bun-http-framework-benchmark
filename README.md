@@ -86,15 +86,15 @@ Dump result will be available at `results/[benchmark-name].txt`
 All Bun and Node targets are minified with `Bun.build` before their server
 startup timer begins.
 
-Effect HTTP v4 beta is included for both Bun and Node using one shared router
+Effect HTTP v4 is included for both Bun and Node using one shared router
 and the official adapter for each runtime.
 
 Elysia AOT variants are included for both Bun and Node.
 
-AponiaJS is included on Bun using its latest alpha packages. Its dependencies
-are isolated under `src/bun/aponiajs` because AponiaJS uses Elysia 1.4 while
-the standalone Elysia target uses Elysia 2. The target-specific dependencies
-are installed automatically on first build.
+AponiaJS is included on Bun using its latest 1.0 packages. Its dependencies are
+isolated under `src/bun/aponiajs` because AponiaJS pins Elysia 2.0 to an exact
+release candidate while the standalone Elysia target tracks the newest release.
+The target-specific dependencies are installed automatically on first build.
 
 Deno targets run directly because `Bun.build` has no Deno target.
 

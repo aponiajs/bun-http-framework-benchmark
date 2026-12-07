@@ -1,6 +1,6 @@
 import { BunHttpServer, BunRuntime } from '@effect/platform-bun'
 import { Layer } from 'effect'
-import { HttpRouter } from 'effect/unstable/http'
+import { HttpRouter } from 'effect/http'
 import { effectRouter } from '../effect-router'
 
 const app = HttpRouter.serve(effectRouter, {

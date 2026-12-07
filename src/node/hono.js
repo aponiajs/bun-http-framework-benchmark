@@ -25,4 +25,4 @@ app.get("/", (c) => c.text("Hi"))
 		return c.text(`${id} ${name}`)
 	})
 
-serve(app)
+serve({ fetch: app.fetch, port: 3000 })

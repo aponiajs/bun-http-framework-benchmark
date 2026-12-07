@@ -6,8 +6,8 @@ import {
 	Param,
 	Post,
 	Query,
-	Res,
-	type RouteResponseSettings
+	ResponseSettings,
+	type ResponseSettingsState
 } from '@aponiajs/common'
 import { AponiaFactory } from '@aponiajs/platform-elysia'
 import { extraRoutes } from '../../extra-routes.mjs'
@@ -15,13 +15,13 @@ import { extraRoutes } from '../../extra-routes.mjs'
 @Controller()
 class BenchmarkController {
 	@Get()
-	index(@Res() response: RouteResponseSettings) {
+	index(@ResponseSettings() response: ResponseSettingsState) {
 		response.headers['content-type'] = 'text/plain'
 		return 'Hi'
 	}
 
 	@Get('video')
-	video(@Res() response: RouteResponseSettings) {
+	video(@ResponseSettings() response: ResponseSettingsState) {
 		response.headers['content-type'] = 'video/mp4'
 		return Bun.file('public/kyuukurarin.mp4')
 	}
@@ -30,7 +30,7 @@ class BenchmarkController {
 	query(
 		@Param('id') id: string,
 		@Query('name') name: string | undefined,
-		@Res() response: RouteResponseSettings
+		@ResponseSettings() response: ResponseSettingsState
 	) {
 		response.headers['content-type'] = 'text/plain'
 		response.headers['x-powered-by'] = 'benchmark'
